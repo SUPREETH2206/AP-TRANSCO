@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ap-transco-ptis-backend
+    env: node
+    plan: free
+    buildCommand: npm install && npx tsc -b
+    startCommand: node dist/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: FRONTEND_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
